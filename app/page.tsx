@@ -5,83 +5,76 @@ import { useState } from 'react';
 export default function Home() {
   const [activeGallery, setActiveGallery] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-const [fullScreenImage, setFullScreenImage] = useState<string | null>(null);
-const [showPrivacy, setShowPrivacy] = useState(false);
+  const [fullScreenImage, setFullScreenImage] = useState<string | null>(null);
+  const [showPrivacy, setShowPrivacy] = useState(false);
 
-const galleries: Record<string, string[]> = {
-  pos: ["/pos1.png", "/pos2.png", "/pos3.png", "/pos4.png"],
-  vende: ["/vende1.png", "/vende2.png", "/vende3.png", "/vende4.png", "/vende5.png"],
-  aqua: ["/aqua1.png", "/aqua2.png", "/aqua3.png", "/aqua4.png"],
-  wifi: ["/wifi1.png", "/wifi2.png", "/wifi3.png", "/wifi4.png"],
-};
+  const galleries: Record<string, string[]> = {
+    pos: ["/pos1.png", "/pos2.png", "/pos3.png", "/pos4.png"],
+    vende: ["/vende1.png", "/vende2.png", "/vende3.png", "/vende4.png", "/vende5.png"],
+    aqua: ["/aqua1.png", "/aqua2.png", "/aqua3.png", "/aqua4.png"],
+    wifi: ["/wifi1.png", "/wifi2.png", "/wifi3.png", "/wifi4.png"],
+  };
 
-const galleryTitles: Record<string, string> = {
-  pos: "G-Net Punto de Venta",
-  vende: "Vende+",
-  aqua: "Gestion Aqua Clean",
-  wifi: "Wifirouter"
-};
+  const galleryTitles: Record<string, string> = {
+    pos: "G-Net Punto de Venta",
+    vende: "Vende+",
+    aqua: "Gestion Aqua Clean",
+    wifi: "Wifirouter"
+  };
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Navbar */}
-     {/* Navbar con Menú Móvil */}
-<nav className="bg-white shadow-md sticky top-0 z-50 border-b border-gnet-light">
-  <div className="container mx-auto px-4 py-2 flex justify-between items-center">
-    {/* Logo */}
-    <div className="flex items-center space-x-3">
-      <img src="/logo.png" alt="G-Net Studio Logo" className="h-16 w-auto object-contain" />
-      <span className="text-xl font-bold text-gnet-dark hidden sm:block">G-Net Studio</span>
-    </div>
+      {/* Navbar con Menú Móvil */}
+      <nav className="bg-white shadow-md sticky top-0 z-50 border-b border-gnet-light">
+        <div className="container mx-auto px-4 py-2 flex justify-between items-center">
+          <div className="flex items-center space-x-3">
+            <img src="/logo.png" alt="G-Net Studio Logo" className="h-16 w-auto object-contain" />
+            <span className="text-xl font-bold text-gnet-dark hidden sm:block">G-Net Studio</span>
+          </div>
 
-    {/* Menú de Escritorio (Se oculta en celular) */}
-    <ul className="hidden md:flex space-x-6 text-gray-700 font-medium">
-      <li><a href="#inicio" className="hover:text-gnet-primary transition">Inicio</a></li>
-      <li><a href="#nosotros" className="hover:text-gnet-primary transition">Nosotros</a></li>
-      <li><a href="#programas" className="hover:text-gnet-primary transition">Programas</a></li>
-      <li><a href="#servicios" className="hover:text-gnet-primary transition">Servicios</a></li>
-      <li><a href="#galeria" className="hover:text-gnet-primary transition">Galería</a></li>
-      <li><a href="#contacto" className="bg-gnet-dark text-white px-4 py-2 rounded-lg hover:bg-gnet-primary transition">Contacto</a></li>
-    </ul>
+          <ul className="hidden md:flex space-x-6 text-gray-700 font-medium">
+            <li><a href="#inicio" className="hover:text-gnet-primary transition">Inicio</a></li>
+            <li><a href="#nosotros" className="hover:text-gnet-primary transition">Nosotros</a></li>
+            <li><a href="#programas" className="hover:text-gnet-primary transition">Programas</a></li>
+            <li><a href="#servicios" className="hover:text-gnet-primary transition">Servicios</a></li>
+            <li><a href="#galeria" className="hover:text-gnet-primary transition">Galería</a></li>
+            <li><a href="#contacto" className="bg-gnet-dark text-white px-4 py-2 rounded-lg hover:bg-gnet-primary transition">Contacto</a></li>
+          </ul>
 
-    {/* Botón de Menú Móvil (Hamburguesa) */}
-    <button 
-      className="md:hidden text-gnet-dark focus:outline-none p-2"
-      onClick={() => setIsMenuOpen(!isMenuOpen)}
-      aria-label="Abrir menú"
-    >
-      {isMenuOpen ? (
-        // Ícono de X (Cerrar)
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      ) : (
-        // Ícono de Hamburguesa (Abrir)
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      )}
-    </button>
-  </div>
+          <button 
+            className="md:hidden text-gnet-dark focus:outline-none p-2"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Abrir menú"
+          >
+            {isMenuOpen ? (
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            ) : (
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            )}
+          </button>
+        </div>
 
-  {/* Menú Desplegable Móvil */}
-  {isMenuOpen && (
-    <div className="md:hidden bg-white border-t border-gnet-light shadow-lg absolute w-full left-0 z-40">
-      <ul className="flex flex-col p-4 space-y-4 text-gray-700 font-medium text-center">
-        <li><a href="#inicio" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Inicio</a></li>
-        <li><a href="#nosotros" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Nosotros</a></li>
-        <li><a href="#programas" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Programas</a></li>
-        <li><a href="#servicios" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Servicios</a></li>
-        <li><a href="#galeria" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Galería</a></li>
-        <li>
-          <a href="#contacto" onClick={() => setIsMenuOpen(false)} className="block bg-gnet-dark text-white px-4 py-3 rounded-lg hover:bg-gnet-primary transition text-center">
-            Contacto
-          </a>
-        </li>
-      </ul>
-    </div>
-  )}
-</nav>
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-t border-gnet-light shadow-lg absolute w-full left-0 z-40">
+            <ul className="flex flex-col p-4 space-y-4 text-gray-700 font-medium text-center">
+              <li><a href="#inicio" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Inicio</a></li>
+              <li><a href="#nosotros" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Nosotros</a></li>
+              <li><a href="#programas" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Programas</a></li>
+              <li><a href="#servicios" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Servicios</a></li>
+              <li><a href="#galeria" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Galería</a></li>
+              <li>
+                <a href="#contacto" onClick={() => setIsMenuOpen(false)} className="block bg-gnet-dark text-white px-4 py-3 rounded-lg hover:bg-gnet-primary transition text-center">
+                  Contacto
+                </a>
+              </li>
+            </ul>
+          </div>
+        )}
+      </nav>
 
       {/* ===== INICIO ===== */}
       <section id="inicio" className="bg-gradient-to-br from-gnet-dark via-gnet-primary to-gray-900 text-white py-24">
@@ -99,30 +92,17 @@ const galleryTitles: Record<string, string> = {
             <a href="#programas" className="bg-gnet-primary text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-gnet-light hover:text-gnet-dark transition shadow-lg">
               Ver Características
             </a>
-                             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start mt-4">
-                    {/* Botón de Descarga Directa (Mediafire) */}
-                    <a 
-                      href="https://bit.ly/3X0XfEM" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-700 transition shadow-md"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                      </svg>
-                      Descargar Instalador
-                    </a>
-                    
-                    {/* Botón de WhatsApp */}
-                    <a 
-                      href="https://wa.me/522205291846?text=Hola,%20quiero%20información%20sobre%20G-Net%20Punto%20de%20Venta" 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="inline-flex items-center justify-center gap-2 bg-white text-gnet-dark px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition border border-gray-200"
-                    >
-                      <span>💬</span> Solicitar Demostración
-                    </a>
-                  </div>
+            <a 
+              href="https://bit.ly/3X0XfEM" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-700 transition shadow-md"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              Descargar Ahora
+            </a>
           </div>
         </div>
       </section>
@@ -288,7 +268,8 @@ const galleryTitles: Record<string, string> = {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             
-                        <div className="md:col-span-2 bg-gradient-to-r from-gnet-dark to-gnet-primary p-8 rounded-2xl shadow-xl text-white border-4 border-gnet-light">
+            {/* G-Net Punto de Venta - TARJETA DESTACADA */}
+            <div className="md:col-span-2 bg-gradient-to-r from-gnet-dark to-gnet-primary p-8 rounded-2xl shadow-xl text-white border-4 border-gnet-light">
               <div className="flex flex-col md:flex-row items-center gap-8">
                 <div className="flex-shrink-0 bg-white p-4 rounded-xl">
                   <img src="/pos.png" alt="G-Net Punto de Venta" className="w-32 h-32 object-contain" />
@@ -311,7 +292,7 @@ const galleryTitles: Record<string, string> = {
                     </ul>
                   </div>
 
-                  {/* PLATAFORMAS CON ÍCONOS VISIBLES */}
+                  {/* PLATAFORMAS CON ÍCONOS */}
                   <div className="mb-6">
                     <p className="text-gnet-light text-sm font-semibold mb-2 uppercase tracking-wide">Plataformas disponibles:</p>
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start">
@@ -321,19 +302,20 @@ const galleryTitles: Record<string, string> = {
                         </svg>
                         <span className="font-bold text-sm">Windows</span>
                       </div>
-                      <div className="flex items-center gap-2 bg-yellow-400 text-gnet-dark px-4 py-2 rounded-full shadow-md">
+                      <div className="flex items-center gap-2 bg-green-400 text-gnet-dark px-4 py-2 rounded-full shadow-md">
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M17.523 15.341c-.551 0-.999-.448-.999-.999s.448-.999.999-.999c.551 0 .999.448.999.999.001.551-.448.999-.999.999m-11.046 0c-.551 0-.999-.448-.999-.999s.448-.999.999-.999c.551 0 .999.448.999.999s-.448.999-.999.999m11.404-6.02l1.997-3.459a.416.416 0 00-.152-.567.416.416 0 00-.567.152l-2.022 3.503C15.59 8.478 13.853 8.199 12 8.199c-1.853 0-3.59.279-5.137.751L4.841 5.447a.416.416 0 00-.567-.152.415.415 0 00-.152.567l1.997 3.459C2.688 11.186.343 14.658 0 18.761h24c-.344-4.103-2.689-7.575-6.119-9.44"/>
                         </svg>
-                        <span className="font-bold text-sm">Android (Próximamente)</span>
+                        <span className="font-bold text-sm">Android (Beta)</span>
                       </div>
                     </div>
                   </div>
 
-                  {/* BOTONES DE ACCIÓN */}
-                  <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                  {/* BOTONES DE DESCARGA */}
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start mb-3">
+                    {/* Descarga Windows */}
                     <a 
-                      href="https://bit.ly/3X0XfEM" 
+                      href="https://www.mediafire.com/file/f9nac8d6aqhcau2/GNet-PuntoDeVenta-1.0.1-setup.exe/file" 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-700 transition shadow-md"
@@ -341,20 +323,42 @@ const galleryTitles: Record<string, string> = {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                       </svg>
-                      Descargar Instalador
+                      Descargar Windows
                     </a>
+                    
+                    {/* Descarga Android Beta */}
+                    <a 
+                      href="https://www.mediafire.com/file/6hmh3khjq38fi4n/GNet_Movil.apk/file" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition shadow-md"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                      </svg>
+                      Descargar Android (Beta)
+                    </a>
+                    
+                    {/* WhatsApp */}
                     <a 
                       href="https://wa.me/522205291846?text=Hola,%20quiero%20información%20sobre%20G-Net%20Punto%20de%20Venta" 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="inline-flex items-center justify-center gap-2 bg-white text-gnet-dark px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition border border-gray-200"
                     >
-                      <span>💬</span> Solicitar Demostración
+                      <span>💬</span> Demostración
                     </a>
                   </div>
+
+                  {/* Texto de versión y actualización */}
+                  <p className="text-gnet-light text-xs sm:text-sm italic">
+                    🔄 Actualización: 04/12/2026 · Versión 1.0.1
+                  </p>
                 </div>
               </div>
             </div>
+
+            {/* Vende+ */}
             <div className="bg-gray-50 p-8 rounded-2xl shadow-lg border-2 border-gnet-light hover:border-gnet-primary transition duration-300">
               <img src="/vende.png" alt="Vende+" className="w-20 h-20 object-contain mb-4" />
               <h3 className="text-xl font-bold text-gnet-dark mb-2">Vende+</h3>
@@ -383,6 +387,7 @@ const galleryTitles: Record<string, string> = {
               </a>
             </div>
 
+            {/* Gestion Aqua Clean */}
             <div className="bg-gray-50 p-8 rounded-2xl shadow-lg border-2 border-gnet-light hover:border-gnet-primary transition duration-300">
               <img src="/aqua.png" alt="Gestion Aqua Clean" className="w-20 h-20 object-contain mb-4" />
               <h3 className="text-xl font-bold text-gnet-dark mb-2">Gestion Aqua Clean</h3>
@@ -409,6 +414,7 @@ const galleryTitles: Record<string, string> = {
               </a>
             </div>
 
+            {/* Wifirouter */}
             <div className="bg-gray-50 p-8 rounded-2xl shadow-lg border-2 border-gnet-light hover:border-gnet-primary transition duration-300 md:col-span-2">
               <div className="flex flex-col md:flex-row items-center gap-6">
                 <img src="/wifi.png" alt="Wifirouter" className="w-20 h-20 object-contain" />
@@ -534,7 +540,7 @@ const galleryTitles: Record<string, string> = {
         </div>
       )}
 
-      {/* ===== MODAL DE AVISO DE PRIVACIDAD (NUEVO) ===== */}
+      {/* ===== MODAL DE AVISO DE PRIVACIDAD ===== */}
       {showPrivacy && (
         <div className="fixed inset-0 bg-black bg-opacity-90 z-[70] flex items-center justify-center p-4" onClick={() => setShowPrivacy(false)}>
           <div className="bg-white rounded-2xl p-8 max-w-3xl w-full max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
@@ -620,7 +626,6 @@ const galleryTitles: Record<string, string> = {
                   <textarea name="mensaje" rows={4} required className="w-full px-4 py-3 border-2 border-gnet-light rounded-lg focus:border-gnet-primary focus:outline-none transition bg-white" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
                 </div>
                 
-                {/* CHECKBOX DE PRIVACIDAD OBLIGATORIO */}
                 <div className="flex items-start gap-3 pt-2">
                   <input type="checkbox" id="privacy" name="privacidad" required className="mt-1 w-4 h-4 text-gnet-primary border-gnet-light rounded focus:ring-gnet-primary" />
                   <label htmlFor="privacy" className="text-sm text-gray-600 leading-tight">
