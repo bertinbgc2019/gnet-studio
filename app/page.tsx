@@ -519,7 +519,7 @@ export default function Home() {
                 {/* Imagen de la vacante */}
                 <div className="bg-gradient-to-br from-gnet-dark to-gnet-primary p-8 flex items-center justify-center">
                   <img 
-                    src="/VacanteAgente.PNG" 
+                    src="/VacanteAgente" 
                     alt="Vacante Agente de Ventas Digitales" 
                     className="w-full max-w-md object-contain rounded-lg shadow-lg"
                   />
