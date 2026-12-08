@@ -38,6 +38,7 @@ export default function Home() {
             <li><a href="#programas" className="hover:text-gnet-primary transition">Programas</a></li>
             <li><a href="#servicios" className="hover:text-gnet-primary transition">Servicios</a></li>
             <li><a href="#galeria" className="hover:text-gnet-primary transition">Galería</a></li>
+            <li><a href="#empleo" className="hover:text-gnet-primary transition">Empleo</a></li>
             <li><a href="#contacto" className="bg-gnet-dark text-white px-4 py-2 rounded-lg hover:bg-gnet-primary transition">Contacto</a></li>
           </ul>
 
@@ -66,6 +67,7 @@ export default function Home() {
               <li><a href="#programas" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Programas</a></li>
               <li><a href="#servicios" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Servicios</a></li>
               <li><a href="#galeria" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Galería</a></li>
+              <li><a href="#empleo" onClick={() => setIsMenuOpen(false)} className="block py-2 hover:text-gnet-primary hover:bg-gray-50 rounded">Empleo</a></li>
               <li>
                 <a href="#contacto" onClick={() => setIsMenuOpen(false)} className="block bg-gnet-dark text-white px-4 py-3 rounded-lg hover:bg-gnet-primary transition text-center">
                   Contacto
@@ -496,6 +498,105 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== OFERTA LABORAL (NUEVA SECCIÓN) ===== */}
+      <section id="empleo" className="py-20 bg-gradient-to-br from-gnet-primary to-gnet-dark text-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <div className="inline-block bg-white bg-opacity-20 text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">
+              💼 Únete a Nuestro Equipo
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Oferta Laboral</h2>
+            <div className="w-24 h-1 bg-white mx-auto rounded-full"></div>
+          </div>
+
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                {/* Imagen de la vacante */}
+                <div className="bg-gradient-to-br from-gnet-dark to-gnet-primary p-8 flex items-center justify-center">
+                  <img 
+                    src="/VacanteAgente.PNG" 
+                    alt="Vacante Agente de Ventas Digitales" 
+                    className="w-full max-w-md object-contain rounded-lg shadow-lg"
+                  />
+                </div>
+
+                {/* Contenido de la oferta */}
+                <div className="p-8 md:p-12 text-gray-800">
+                  <h3 className="text-2xl md:text-3xl font-bold text-gnet-dark mb-4">
+                    Agente de Ventas Digitales
+                  </h3>
+                  <p className="text-gnet-primary font-semibold mb-6 text-lg">
+                    Home Office · 100% Remoto · Todo México
+                  </p>
+
+                  <p className="text-gray-600 mb-6">
+                    Buscamos personas proactivas en todo México para comercializar <strong>G-Net Punto de Venta</strong> (Windows y Android) a pequeños y medianos negocios de forma 100% remota.
+                  </p>
+
+                  <div className="mb-6">
+                    <h4 className="text-xl font-bold text-gnet-dark mb-3">Lo que ofrecemos:</h4>
+                    <ul className="space-y-3">
+                      <li className="flex items-start gap-3">
+                        <span className="text-green-500 font-bold text-lg">✓</span>
+                        <div>
+                          <p className="font-semibold text-gray-800">Modalidad:</p>
+                          <p className="text-gray-600 text-sm">100% Home Office con horarios flexibles.</p>
+                        </div>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-green-500 font-bold text-lg">✓</span>
+                        <div>
+                          <p className="font-semibold text-gray-800">Ingresos:</p>
+                          <p className="text-gray-600 text-sm">Comisiones del 21% al 30% por licencia vendida + bonos por metas, con pagos semanales vía transferencia.</p>
+                        </div>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-green-500 font-bold text-lg">✓</span>
+                        <div>
+                          <p className="font-semibold text-gray-800">Respaldo total:</p>
+                          <p className="text-gray-600 text-sm">Capacitación, guiones de prospección y material promocional listo para usar.</p>
+                        </div>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-green-500 font-bold text-lg">✓</span>
+                        <div>
+                          <p className="font-semibold text-gray-800">Fácil colocación:</p>
+                          <p className="text-gray-600 text-sm">Licencias de pago único ($850 y $950 MXN), sin rentas mensuales elevadas para el cliente.</p>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="mb-8">
+                    <h4 className="text-xl font-bold text-gnet-dark mb-3">Requisitos:</h4>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-3">
+                        <span className="text-gnet-primary font-bold">•</span>
+                        <p className="text-gray-600">Smartphone o PC con conexión estable a internet.</p>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-gnet-primary font-bold">•</span>
+                        <p className="text-gray-600">Facilidad de palabra y enfoque en atención al cliente o ventas digitales.</p>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <a 
+                    href="https://forms.gle/aNXk9pUXjeWiokPj9" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="block w-full bg-gnet-dark text-white py-4 px-6 rounded-lg font-bold text-center hover:bg-gnet-primary transition shadow-lg text-lg"
+                  >
+                    📝 Postularme Ahora
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
