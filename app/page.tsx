@@ -313,6 +313,39 @@ export default function Home() {
                     </div>
                   </div>
 
+                  {/* PRECIOS DE LICENCIAS */}
+                  <div className="mb-6">
+                    <p className="text-gnet-light text-sm font-semibold mb-3 uppercase tracking-wide">Precios de Licencia:</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {/* Windows */}
+                      <div className="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-4 border border-white border-opacity-20">
+                        <div className="flex items-center gap-2 mb-2">
+                          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                          </svg>
+                          <span className="font-bold text-lg">Windows</span>
+                        </div>
+                        <div className="text-3xl font-bold text-yellow-400 mb-1">$949 <span className="text-sm font-normal text-gray-200">MXN</span></div>
+                        <div className="text-sm text-gray-200">Pago único</div>
+                      </div>
+
+                      {/* Android */}
+                      <div className="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-4 border border-white border-opacity-20">
+                        <div className="flex items-center gap-2 mb-2">
+                          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.523 15.341c-.551 0-.999-.448-.999-.999s.448-.999.999-.999c.551 0 .999.448.999.999.001.551-.448.999-.999.999m-11.046 0c-.551 0-.999-.448-.999-.999s.448-.999.999-.999c.551 0 .999.448.999.999s-.448.999-.999.999m11.404-6.02l1.997-3.459a.416.416 0 00-.152-.567.416.416 0 00-.567.152l-2.022 3.503C15.59 8.478 13.853 8.199 12 8.199c-1.853 0-3.59.279-5.137.751L4.841 5.447a.416.416 0 00-.567-.152.415.415 0 00-.152.567l1.997 3.459C2.688 11.186.343 14.658 0 18.761h24c-.344-4.103-2.689-7.575-6.119-9.44"/>
+                          </svg>
+                          <span className="font-bold text-lg">Android</span>
+                        </div>
+                        <div className="text-3xl font-bold text-yellow-400 mb-1">$849 <span className="text-sm font-normal text-gray-200">MXN</span></div>
+                        <div className="text-sm text-gray-200 mb-2">Pago único</div>
+                        <div className="text-xs text-gnet-light bg-gnet-dark bg-opacity-30 rounded px-2 py-1">
+                          O 6 pagos de $169/mes
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   {/* BOTONES DE DESCARGA */}
                   <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start mb-3">
                     {/* Descarga Windows */}
@@ -502,7 +535,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== OFERTA LABORAL (NUEVA SECCIÓN) ===== */}
+      {/* ===== OFERTA LABORAL ===== */}
       <section id="empleo" className="py-20 bg-gradient-to-br from-gnet-primary to-gnet-dark text-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
