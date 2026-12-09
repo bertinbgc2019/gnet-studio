@@ -95,7 +95,7 @@ export default function Home() {
               Ver Características
             </a>
             <a 
-              href="https://bit.ly/3X0XfEM" 
+              href="https://www.mediafire.com/file/f9nac8d6aqhcau2/GNet-PuntoDeVenta-1.0.1-setup.exe/file" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-700 transition shadow-md"
